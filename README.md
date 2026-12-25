@@ -16,6 +16,13 @@
 
 这些技能包含作者的个人约定。例如，Python 技能为新项目预设了作者和开源许可证，Git 技能默认沿用当前分支。使用前可按自己的项目明确指定作者、许可证、环境工具和分支策略。
 
+## 全局配置
+
+[configs](configs/) 保存手动更新的配置副本。技能安装脚本不会应用这些文件。恢复前请备份已有配置。
+
+- Codex 个人指令见 [AGENTS.md](configs/codex/AGENTS.md)，可复制到 `~/.codex/AGENTS.md`。
+- Clash Verge 的[全局扩展脚本](configs/clash-verge/Script.js)和[全局扩展配置](configs/clash-verge/Merge.yaml)分别粘贴到对应编辑器。脚本需要订阅提供内联节点，默认国内直连，其余流量走默认代理，具体例外见脚本。订阅需自行添加。
+
 ## 安装
 
 准备好 Git 和 Codex。在希望存放仓库的目录中运行对应命令。安装脚本会为 [技能清单](scripts/skills.txt) 中的每个目录创建链接，无需 Python。已有本地仓库时，直接进入仓库根目录运行安装脚本。
