@@ -1,34 +1,57 @@
 # Skills
 
-个人 Codex 技能。Windows 与 Ubuntu 各自克隆一份仓库，通过目录链接使用本地源码。
+四个可在 Windows 和 Ubuntu 上使用的 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作和飞书文档排版。
 
-| 技能 | 用途 |
+## 技能与用法
+
+安装后，在 Codex 中输入技能名和任务描述即可。点击技能名可查看完整规则。
+
+| 技能 | 示例指令 |
 | --- | --- |
-| [python-project-structure](python-project-structure/SKILL.md) | Python 项目结构、uv 与 Conda |
-| [project-maintenance](project-maintenance/SKILL.md) | 项目审计、测试产物、文档导航 |
-| [github-flow](github-flow/SKILL.md) | 当前分支开发、提交、推送与合并 |
-| [feishu-markdown](feishu-markdown/SKILL.md) | 飞书文档排版 |
+| [python-project-structure](python-project-structure/SKILL.md) | `$python-project-structure 用 uv 创建一个带测试的 Python 包` |
+| [project-maintenance](project-maintenance/SKILL.md) | `$project-maintenance 只读检查项目的磁盘占用，列出可清理的候选文件` |
+| [github-flow](github-flow/SKILL.md) | `$github-flow 检查当前分支和暂存区，概括本次提交将包含的改动` |
+| [feishu-markdown](feishu-markdown/SKILL.md) | `$feishu-markdown 把实验记录整理成适合粘贴到飞书的 Markdown，保留公式和单位` |
 
-## Windows PowerShell
+这些技能包含作者的个人约定。例如，Python 技能为新项目预设了作者和开源许可证，Git 技能默认沿用当前分支。使用前可按自己的项目明确指定作者、许可证、环境工具和分支策略。
+
+## 安装
+
+准备好 Git 和 Codex。在希望存放仓库的目录中运行对应命令。安装脚本会为 [技能清单](scripts/skills.txt) 中的每个目录创建链接，无需 Python。已有本地仓库时，直接进入仓库根目录运行安装脚本。
+
+### Windows · PowerShell
 
 ```powershell
-git clone https://github.com/zhangshengzhou/Skills.git F:\AgentProject\Skills
-Set-Location F:\AgentProject\Skills
+git clone https://github.com/zhangshengzhou/Skills.git
+Set-Location .\Skills
 .\scripts\install.ps1
 ```
 
-## Ubuntu Bash
+### Ubuntu · Bash
 
 ```bash
-git clone https://github.com/zhangshengzhou/Skills.git "$HOME/Skills"
-cd "$HOME/Skills"
+git clone https://github.com/zhangshengzhou/Skills.git
+cd Skills
 bash scripts/install.sh
 ```
 
-已有仓库时跳过克隆。安装目标默认为用户主目录下的 .codex/skills，设置 CODEX_HOME 后使用其 skills 子目录。Windows 使用目录联接，Ubuntu 使用符号链接。重复安装会保留正确链接，遇到同名冲突会跳过并返回失败。先比对并备份冲突目录，移出技能搜索路径后再运行。不要删除链接目标内的源码。仓库路径需保持稳定。
+默认安装到用户主目录下的 `.codex/skills/`。设置了 `CODEX_HOME` 时，安装到该目录下的 `skills/`。Windows 使用目录联接，Ubuntu 使用符号链接。请保留仓库所在目录，移动仓库会导致链接失效。
 
-## 验证与同步
+**同名冲突**：脚本保留正确链接，跳过已有的同名文件或目录，并返回非零退出码。请先比较内容、备份本地修改，再将冲突项移出技能目录并重新安装。安装后可在新的 Codex 会话中尝试上表中的指令。
 
-在装有 PyYAML 的 Python 3 环境运行 `python scripts/validate.py`，Ubuntu 可用 `python3`。安装脚本无需 Python。新增技能时更新 scripts/skills.txt 和本页索引，在各设备重新运行安装脚本。
+## 更新与校验
 
-日常在仓库根目录执行 `git status` 和 `git diff`，检查改动后按路径暂存、提交并推送。另一台设备在工作树干净时执行 `git pull --ff-only`。有分叉时先核对两边提交。已有链接直接指向更新后的内容，新会话中检查技能是否可用。
+在仓库根目录检查本地修改。工作树干净时可直接拉取更新。
+
+```bash
+git status --short
+git pull --ff-only
+```
+
+已有链接会指向更新后的内容。若清单新增了技能，请重新运行安装脚本。若本地和远端历史已分叉，先检查双方提交。
+
+可选校验需要 Python 3 和 [PyYAML](https://pypi.org/project/PyYAML/)。在已安装 PyYAML 的环境中运行 `python scripts/validate.py`，Ubuntu 可用 `python3 scripts/validate.py`。脚本会检查技能清单、元数据、调用名称和本地参考链接。
+
+## 许可证
+
+本仓库采用 [Apache License 2.0](LICENSE)。[查看 Apache 官方许可文本](https://www.apache.org/licenses/LICENSE-2.0.txt)。
