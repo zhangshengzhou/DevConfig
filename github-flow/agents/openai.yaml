@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git 工作流"
+  short_description: "管理当前分支的提交、推送与合并，保护已有改动并保留合并节点"
+  default_prompt: "使用 $github-flow 检查当前分支和暂存区，说明待提交的改动与验证情况。"

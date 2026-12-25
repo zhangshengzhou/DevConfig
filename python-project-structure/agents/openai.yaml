@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python 项目结构与环境"
+  short_description: "统一 Python 项目布局、打包与 Ruff，按需选择 uv 或 Conda"
+  default_prompt: "使用 $python-project-structure 整理 Python 项目，沿用现有依赖管理方式并验证入口。"

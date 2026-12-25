@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目维护与审计"
+  short_description: "管理测试与实验产物、依赖缓存、版本边界和 AI 项目导航"
+  default_prompt: "使用 $project-maintenance 只读审计当前项目，按优先级列出问题、证据和验证方法。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书 Markdown 文档"
+  short_description: "生成结构严谨、排版紧凑且可直接粘贴到飞书的 Markdown 文档"
+  default_prompt: "使用 $feishu-markdown 生成可直接粘贴到飞书的专业 Markdown 文档。"
