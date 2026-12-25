@@ -1,6 +1,6 @@
-# Skills
+# Skills 与全局配置
 
-五个 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作、飞书文档排版和 ROS 2 工程开发与排障。
+[skills/](skills/) 收录五个 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作、飞书文档排版和 ROS 2 工程开发与排障。
 
 ## 技能与用法
 
@@ -8,31 +8,31 @@
 
 | 技能 | 示例指令 |
 | --- | --- |
-| [python-project-structure](python-project-structure/SKILL.md) | `$python-project-structure 用 uv 创建一个带测试的 Python 包` |
-| [project-maintenance](project-maintenance/SKILL.md) | `$project-maintenance 只读检查项目的磁盘占用，列出可清理的候选文件` |
-| [github-flow](github-flow/SKILL.md) | `$github-flow 检查当前分支和暂存区，概括本次提交将包含的改动` |
-| [feishu-markdown](feishu-markdown/SKILL.md) | `$feishu-markdown 把实验记录整理成适合粘贴到飞书的 Markdown，保留公式和单位` |
-| [ros2-workspace](ros2-workspace/SKILL.md) | `$ros2-workspace 只读检查当前工作空间的包依赖和启动配置` |
+| [python-project-structure](skills/python-project-structure/SKILL.md) | `$python-project-structure 用 uv 创建一个带测试的 Python 包` |
+| [project-maintenance](skills/project-maintenance/SKILL.md) | `$project-maintenance 只读检查项目的磁盘占用，列出可清理的候选文件` |
+| [github-flow](skills/github-flow/SKILL.md) | `$github-flow 检查当前分支和暂存区，概括本次提交将包含的改动` |
+| [feishu-markdown](skills/feishu-markdown/SKILL.md) | `$feishu-markdown 把实验记录整理成适合粘贴到飞书的 Markdown，保留公式和单位` |
+| [ros2-workspace](skills/ros2-workspace/SKILL.md) | `$ros2-workspace 只读检查当前工作空间的包依赖和启动配置` |
 
 这些技能包含作者的个人约定。例如，Python 技能为新项目预设了作者和开源许可证，Git 技能默认沿用当前分支。使用前可按自己的项目明确指定作者、许可证、环境工具和分支策略。
 
 ## 全局配置
 
-[configs](configs/) 保存手动更新的配置副本。技能安装脚本不会应用这些文件。恢复前请备份已有配置。
+[codex/](codex/) 和 [clash-verge/](clash-verge/) 保存手动更新的配置副本。技能安装脚本不会应用这些文件。恢复前请备份已有配置。
 
-- Codex 个人指令见 [AGENTS.md](configs/codex/AGENTS.md)，可复制到 `~/.codex/AGENTS.md`。
-- Clash Verge 的[全局扩展脚本](configs/clash-verge/Script.js)和[全局扩展配置](configs/clash-verge/Merge.yaml)分别粘贴到对应编辑器。脚本需要订阅提供内联节点，默认国内直连，其余流量走默认代理，具体例外见脚本。订阅需自行添加。
+- Codex 个人指令见 [AGENTS.md](codex/AGENTS.md)，可复制到 `~/.codex/AGENTS.md`。
+- Clash Verge 的[全局扩展脚本](clash-verge/Script.js)和[全局扩展配置](clash-verge/Merge.yaml)分别粘贴到对应编辑器。脚本需要订阅提供内联节点，默认国内直连，其余流量走默认代理，具体例外见脚本。订阅需自行添加。
 
 ## 安装
 
-准备好 Git 和 Codex。在希望存放仓库的目录中运行对应命令。安装脚本会为 [技能清单](scripts/skills.txt) 中的每个目录创建链接，无需 Python。已有本地仓库时，直接进入仓库根目录运行安装脚本。
+准备好 Git 和 Codex。在希望存放仓库的目录中运行对应命令。安装脚本会为 [技能清单](skills/scripts/skills.txt) 中的每个目录创建链接，无需 Python。已有本地仓库时，直接进入仓库根目录运行安装脚本。
 
 ### Windows · PowerShell
 
 ```powershell
 git clone https://github.com/zhangshengzhou/Skills.git
 Set-Location .\Skills
-.\scripts\install.ps1
+.\skills\scripts\install.ps1
 ```
 
 ### Ubuntu · Bash
@@ -40,7 +40,7 @@ Set-Location .\Skills
 ```bash
 git clone https://github.com/zhangshengzhou/Skills.git
 cd Skills
-bash scripts/install.sh
+bash skills/scripts/install.sh
 ```
 
 默认安装到用户主目录下的 `.codex/skills/`。设置了 `CODEX_HOME` 时，安装到该目录下的 `skills/`。Windows 使用目录联接，Ubuntu 使用符号链接。请保留仓库所在目录，移动仓库会导致链接失效。
@@ -56,9 +56,9 @@ git status --short
 git pull --ff-only
 ```
 
-已有链接会指向更新后的内容。若清单新增了技能，请重新运行安装脚本。若本地和远端历史已分叉，先检查双方提交。
+从旧版迁移时，请先确认旧链接指向仓库根目录下的技能，仅移除这些链接，保留源目录，再运行新版安装脚本。此后已有链接会指向更新后的内容。若清单新增了技能，请重新运行安装脚本。若本地和远端历史已分叉，先检查双方提交。
 
-可选校验需要 Python 3 和 [PyYAML](https://pypi.org/project/PyYAML/)。在已安装 PyYAML 的环境中运行 `python scripts/validate.py`，Ubuntu 可用 `python3 scripts/validate.py`。脚本会检查技能清单、元数据、调用名称和本地参考链接。
+可选校验需要 Python 3 和 [PyYAML](https://pypi.org/project/PyYAML/)。在已安装 PyYAML 的环境中运行 `python skills/scripts/validate.py`，Ubuntu 可用 `python3 skills/scripts/validate.py`。脚本会检查技能清单、元数据、调用名称和本地参考链接。
 
 ## 许可证
 
