@@ -1,0 +1,4 @@
+interface:
+  display_name: "ROS 2 工程开发与排障"
+  short_description: "规划 ROS 2 工程与包结构，管理接口、配置、启动和依赖并排查运行问题"
+  default_prompt: "使用 $ros2-workspace 规划 ROS 2 工程的包边界、参数归属、启动方式与依赖，给出验证步骤。"

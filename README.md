@@ -1,6 +1,6 @@
 # Skills
 
-四个可在 Windows 和 Ubuntu 上使用的 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作和飞书文档排版。
+五个 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作、飞书文档排版和 ROS 2 工程开发与排障。
 
 ## 技能与用法
 
@@ -12,6 +12,7 @@
 | [project-maintenance](project-maintenance/SKILL.md) | `$project-maintenance 只读检查项目的磁盘占用，列出可清理的候选文件` |
 | [github-flow](github-flow/SKILL.md) | `$github-flow 检查当前分支和暂存区，概括本次提交将包含的改动` |
 | [feishu-markdown](feishu-markdown/SKILL.md) | `$feishu-markdown 把实验记录整理成适合粘贴到飞书的 Markdown，保留公式和单位` |
+| [ros2-workspace](ros2-workspace/SKILL.md) | `$ros2-workspace 只读检查当前工作空间的包依赖和启动配置` |
 
 这些技能包含作者的个人约定。例如，Python 技能为新项目预设了作者和开源许可证，Git 技能默认沿用当前分支。使用前可按自己的项目明确指定作者、许可证、环境工具和分支策略。
 
