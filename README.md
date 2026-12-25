@@ -1,4 +1,4 @@
-# Skills 与全局配置
+# DevConfig
 
 [skills/](skills/) 收录五个 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作、飞书文档排版和 ROS 2 工程开发与排障。
 
@@ -30,16 +30,16 @@
 ### Windows · PowerShell
 
 ```powershell
-git clone https://github.com/zhangshengzhou/Skills.git
-Set-Location .\Skills
+git clone https://github.com/zhangshengzhou/DevConfig.git
+Set-Location .\DevConfig
 .\skills\scripts\install.ps1
 ```
 
 ### Ubuntu · Bash
 
 ```bash
-git clone https://github.com/zhangshengzhou/Skills.git
-cd Skills
+git clone https://github.com/zhangshengzhou/DevConfig.git
+cd DevConfig
 bash skills/scripts/install.sh
 ```
 
