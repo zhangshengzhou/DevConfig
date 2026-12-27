@@ -43,7 +43,7 @@ cd DevConfig
 bash skills/scripts/install.sh
 ```
 
-默认安装到用户主目录下的 `.codex/skills/`。设置了 `CODEX_HOME` 时，安装到该目录下的 `skills/`。Windows 使用目录联接，Ubuntu 使用符号链接。请保留仓库所在目录，移动仓库会导致链接失效。
+默认安装到 `~/.codex/skills/personal/`。设置了 `CODEX_HOME` 时，默认安装到 `$CODEX_HOME/skills/personal/`。如需指定完整的安装目录，使用 PowerShell 的 `-SkillsDir` 参数或 Bash 的第一个位置参数。Windows 使用目录联接，Ubuntu 使用符号链接。请保留仓库所在目录，移动仓库会导致链接失效。
 
 **同名冲突**：脚本保留正确链接，跳过已有的同名文件或目录，并返回非零退出码。请先比较内容、备份本地修改，再将冲突项移出技能目录并重新安装。安装后可在新的 Codex 会话中尝试上表中的指令。
 
@@ -56,7 +56,7 @@ git status --short
 git pull --ff-only
 ```
 
-从旧版迁移时，请先确认旧链接指向仓库根目录下的技能，仅移除这些链接，保留源目录，再运行新版安装脚本。此后已有链接会指向更新后的内容。若清单新增了技能，请重新运行安装脚本。若本地和远端历史已分叉，先检查双方提交。
+从旧版迁移时，请先检查 `skills/` 顶层的同名链接。确认目标指向本仓库的对应技能后，仅移除旧链接，保留源目录，再运行新版安装脚本，避免重复加载。此后已有链接会指向更新后的内容。若清单新增了技能，请重新运行安装脚本。若本地和远端历史已分叉，先检查双方提交。
 
 可选校验需要 Python 3 和 [PyYAML](https://pypi.org/project/PyYAML/)。在已安装 PyYAML 的环境中运行 `python skills/scripts/validate.py`，Ubuntu 可用 `python3 skills/scripts/validate.py`。脚本会检查技能清单、元数据、调用名称和本地参考链接。
 

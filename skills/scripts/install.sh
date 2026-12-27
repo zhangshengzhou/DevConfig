@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd -P)
-dest=${1:-${CODEX_HOME:-$HOME/.codex}/skills}
+dest=${1:-${CODEX_HOME:-$HOME/.codex}/skills/personal}
 mkdir -p -- "$dest"
 status=0
 while IFS= read -r name; do

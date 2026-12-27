@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 if (!$SkillsDir) {
     $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-    $SkillsDir = Join-Path $homeDir 'skills'
+    $SkillsDir = Join-Path $homeDir 'skills/personal'
 }
 $names = Get-Content -LiteralPath "$PSScriptRoot/skills.txt"
 $null = New-Item -ItemType Directory -Path $SkillsDir -Force
