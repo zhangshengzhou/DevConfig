@@ -40,6 +40,7 @@ Apply these principles across all tasks alongside project-specific instructions.
 
 - Define observable success criteria and verify them.
 - Match verification depth to the complexity and risk of the task.
+- Default to small, targeted checks. Run large-scale acceptance tests only when the user explicitly requests them, preliminary checks provide a reliable measure of quality, or formal training has begun.
 - Reproduce failures before fixing them when practical.
 - Check relevant regressions, edge cases, and downstream effects.
 - For refactoring, verify that intended behavior is preserved.
