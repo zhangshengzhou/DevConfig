@@ -2,6 +2,8 @@
 
 [skills/](skills/) 收录五个 Codex 技能，涵盖 Python 项目搭建、项目维护、Git 协作、飞书文档排版和 ROS 2 工程开发与排障。
 
+[第三方技能下载](third-party-skills/README.md) 收录科研、PowerPoint、Visio 和飞书等 47 个技能的上游链接。下方安装脚本只安装本仓库的五个个人技能。
+
 ## 技能与用法
 
 安装后，在 Codex 中输入技能名和任务描述即可。点击技能名可查看完整规则。
